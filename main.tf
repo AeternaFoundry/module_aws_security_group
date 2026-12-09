@@ -39,5 +39,13 @@ resource "aws_security_group" "security_groups" {
       to_port          = ingress.value.to_port
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
